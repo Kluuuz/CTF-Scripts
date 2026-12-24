@@ -21,15 +21,27 @@ Located in `osint/url/ip/`:
 
 ## Setup
 
-Use Python 3. Install the dependencies needed by the OSINT scripts:
+Use Python 3. Install the dependencies needed by the scripts:
 
 ```powershell
-python -m pip install requests dnspython
+python -m pip install requests dnspython Pillow
+```
+
+## Forensics
+
+`forensics/metadata_clues.py` reports image metadata, possible encoded-text
+leads, non-standard PNG chunks, and ZIP signatures appended after an image.
+It does not decode clues or extract embedded files.
+
+Run it from the repository root:
+
+```powershell
+python metadata_clues.py example_file.png
 ```
 
 ## Examples
 
-Run commands from the script's directory:
+For the following OSINT examples, run commands from their script directory:
 
 ```powershell
 python .\URL_Extractor.py .\url.txt
